@@ -1,0 +1,3 @@
+
+#include "rk3566-sakura.dtsi"
+#include "rk3568-linux.dtsi"
