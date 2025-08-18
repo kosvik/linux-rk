@@ -1,0 +1,80 @@
+
+
+/ {
+
+	panel-edp {
+		compatible = "simple-panel";
+		backlight = <&backlight2>;
+		power-supply = <&vcc3v3_lcd2_n>;
+		prepare-delay-ms = <60>;
+		enable-delay-ms = <60>;
+		unprepare-delay-ms = <60>;
+		disable-delay-ms = <60>;
+		width-mm = <347>;
+		height-mm = <196>;
+/*
+		panel-timing {
+			clock-frequency = <138700000>;
+			hactive = <1920>;
+			vactive = <1080>;
+			hfront-porch = <48>;
+			hsync-len = <32>;
+			hback-porch = <80>;
+			vfront-porch = <3>;
+			vsync-len = <5>;
+			vback-porch = <23>;
+			hsync-active = <0>;
+			vsync-active = <0>;
+			de-active = <0>;
+			pixelclk-active = <0>;
+		};
+*/
+		port {
+			panel_in_edp: endpoint {
+				remote-endpoint = <&edp_out_panel>;
+			};
+		};
+	};
+};
+
+&edp {
+	force-hpd;
+	status = "okay";
+
+	ports {
+		port@1 {
+			reg = <1>;
+
+			edp_out_panel: endpoint {
+				remote-endpoint = <&panel_in_edp>;
+			};
+		};
+	};
+};
+
+&edp_in_vp1 {
+	status = "okay";
+};
+
+&edp_phy {
+	status = "okay";
+};
+
+&route_edp {
+//	logo,mode = "fullscreen";
+//	charge_logo,mode = "fullscreen";
+	connect = <&vp1_out_edp>;
+	status = "okay";
+};
+
+&pwm6 {
+	status = "okay";
+};
+
+&lvds1_in_vp1 {
+	status = "disabled";
+};
+
+&lvds1_in_vp2 {
+	status = "disabled";
+};

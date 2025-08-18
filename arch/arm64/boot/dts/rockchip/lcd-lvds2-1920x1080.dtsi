@@ -1,0 +1,110 @@
+/ {
+
+    panel {
+		compatible = "simple-panel";
+		backlight = <&backlight>;
+		power-supply = <&vcc3v3_lcd0_n>;
+		enable-delay-ms = <60>;
+		prepare-delay-ms = <60>;
+		unprepare-delay-ms = <60>;
+		disable-delay-ms = <60>;
+		bus-format = <MEDIA_BUS_FMT_RGB888_1X7X4_SPWG>;
+		width-mm = <217>;
+		height-mm = <136>;
+
+		display-timings {
+			native-mode = <&lvds_timing0>;
+
+			lvds_timing0: lvds-timing0 {
+				clock-frequency = <145800000>;
+				hactive = <1920>;
+				vactive = <1080>;
+				hback-porch = <128>;
+                hsync-len = <44>;
+				hfront-porch = <68>;
+				vback-porch = <32>;
+                vsync-len = <5>;
+				vfront-porch = <8>;
+				hsync-active = <0>;
+				vsync-active = <0>;
+				de-active = <0>;
+				pixelclk-active = <0>;
+				// tp-revert-x = <0>;
+				// tp-revert-y = <0>;
+				// tp-swap-xy = <0>;
+				// tp-flag = <1>;
+			};
+		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				dual-lvds-odd-pixels;
+
+				panel_in_lvds0: endpoint {
+					remote-endpoint = <&lvds0_out_panel>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				dual-lvds-even-pixels;
+
+				panel_in_lvds1: endpoint {
+					remote-endpoint = <&lvds1_out_panel>;
+				};
+			};
+		};
+	};
+};
+
+&lvds0 {
+	status = "okay";
+	dual-channel;
+
+	ports {
+		port@1 {
+			reg = <1>;
+			lvds0_out_panel: endpoint {
+				remote-endpoint = <&panel_in_lvds0>;
+			};
+		};
+	};
+};
+
+&lvds0_in_vp1 {
+	status = "okay";
+};
+
+&lvds1 {
+	status = "okay";
+
+	ports {
+		port@1 {
+			reg = <1>;
+			lvds1_out_panel: endpoint {
+				remote-endpoint = <&panel_in_lvds1>;
+			};
+		};
+	};
+};
+
+&lvds1_in_vp1 {
+	status = "okay";
+};
+
+&route_lvds {
+	status = "okay";
+	//connect = <&vp1_out_lvds>;
+};
+
+&video_phy0 {
+	status = "okay";
+};
+
+&video_phy1 {
+	status = "okay";
+};

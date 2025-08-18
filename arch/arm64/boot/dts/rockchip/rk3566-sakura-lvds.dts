@@ -1,0 +1,6 @@
+
+#include "rk3566-sakura.dtsi"
+#include "lcd-lvds-1920x1080.dtsi"
+#include "rk3568-linux.dtsi"
+
+

@@ -1,0 +1,3 @@
+#include "rk3568-iomatex-v1.dtsi"
+#include "lcd-edp-1920x1080.dtsi"
+#include "rk3568-linux.dtsi"
