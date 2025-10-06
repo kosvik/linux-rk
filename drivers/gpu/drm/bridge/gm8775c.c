@@ -137,7 +137,7 @@ static const struct regmap_config gm8775c_regmap_config = {
 static void gm8775c_configure_timings(struct gm8775c_ctx *ctx,
                  const struct display_timing *timing)
 {
-    
+	/* Set display timings */
     regmap_write(ctx->regmap, REG_DISP_HACTIVE_LSB, VAL_DISP_HACTIVE_LSB(timing->hactive.typ));
     regmap_write(ctx->regmap, REG_DISP_VACTIVE_LSB, VAL_DISP_VACTIVE_LSB(timing->vactive.typ));
     regmap_write(ctx->regmap, REG_DISP_HVACTIVE_MSB, VAL_DISP_HVACTIVE_MSB(timing->hactive.typ, timing->vactive.typ));
@@ -176,7 +176,7 @@ static void gm8775c_configure_lvds(struct gm8775c_ctx *ctx,
 
 	if (dual_link)
 		lvds_cfg |= VAL_LVDS_DUAL_LINK;
-	
+
 	lvds_cfg |= VAL_LVDS_LINK0_ODD;
 	if (format_jeida)
 		lvds_cfg |= VAL_LVDS_LINK0_JEIDA | VAL_LVDS_LINK1_JEIDA ;
@@ -184,7 +184,7 @@ static void gm8775c_configure_lvds(struct gm8775c_ctx *ctx,
 		lvds_cfg |= VAL_LVDS_LINK0_8_BIT | VAL_LVDS_LINK1_8_BIT;
 
 	regmap_write(ctx->regmap, REG_LVDS_CFG, lvds_cfg);
-	
+
 	regmap_write(ctx->regmap, REG_LVDS_LINK0_LANE01_SEL, 0x01);
 	regmap_write(ctx->regmap, REG_LVDS_LINK0_LANE23_SEL, 0x23);
 	regmap_write(ctx->regmap, REG_LVDS_LINK0_LANECK_SEL, 0x40);
@@ -197,7 +197,7 @@ static void gm8775c_configure_lvds(struct gm8775c_ctx *ctx,
 
 static void gm8775c_bridge_configure(struct gm8775c_ctx *ctx)
 {
-    
+
 	bool lvds_format_24bpp;
 	bool lvds_format_jeida;
 
@@ -253,7 +253,7 @@ static void gm8775c_bridge_configure(struct gm8775c_ctx *ctx)
 
 	regmap_write(ctx->regmap,REG_BIST_CFG, VAL_DE_POL);
 
-	/* Clear all error status */	
+	/* Clear all error status */
 	//regmap_write(ctx->regmap, REG_ERR_CLR, VAL_ERR_CLR_ALL);
 }
 
@@ -326,7 +326,7 @@ static int gm8775c_prepare(struct drm_panel *panel)
 	}
 
 	gm8775c_bridge_configure(ctx);
-	
+
 	return 0;
 }
 
@@ -352,7 +352,7 @@ static int gm8775c_panel_attach(struct gm8775c_ctx *ctx)
 	struct device *dev = ctx->dev;
 //	struct device_node *host_node;
 //	struct device_node *endpoint;
-		
+
 	int ret;
 
 	ret = gm9775c_get_timings(ctx);
@@ -366,7 +366,7 @@ static int gm8775c_panel_attach(struct gm8775c_ctx *ctx)
 	ctx->proxy_funcs = *(ctx->origin_funcs);
 	ctx->proxy_funcs.prepare = gm8775c_prepare;
 	gm8775c_ctx_add(ctx);
-	
+
 	return 0;
 }
 
@@ -393,7 +393,7 @@ static int gm8775c_parse_dt(struct gm8775c_ctx *ctx)
 	if (IS_ERR(panel))
 	{
 		ret = PTR_ERR(panel);
-		
+
 		return dev_err_probe(dev, ret, "Failed to find panel\n");
 	}
 	ctx->panel = panel;
@@ -491,7 +491,7 @@ static int gm8775c_probe(struct i2c_client *client,
 	if (IS_ERR(ctx->regmap))
 		return dev_err_probe(dev, PTR_ERR(ctx->regmap), "failed to get regmap\n");
 
-   	dev_set_drvdata(dev, ctx);
+	dev_set_drvdata(dev, ctx);
 	i2c_set_clientdata(client, ctx);
 
 	ret = devm_regulator_get_enable_optional(dev, "vcc");
@@ -499,7 +499,6 @@ static int gm8775c_probe(struct i2c_client *client,
 		dev_err(dev, "Failed to get vcc regulator: %d\n", ret);
 		return ret;
 	}
-	
 
 	ret = gm8775c_panel_attach(ctx);
 	if (ret) {
